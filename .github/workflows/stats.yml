@@ -1,0 +1,22 @@
+name: Update stats card
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # every day at 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: educoppi/readme-cards@v1
+        with:
+          theme: 'forest'
+          font: 'rajdhani'
+          scene: 'forest'
+          effects: 'fireflies'
+          pattern: 'none'
