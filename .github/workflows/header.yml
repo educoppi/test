@@ -1,0 +1,26 @@
+name: Update profile header
+
+on:
+  push:
+    paths: ['.github/workflows/header.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  header:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: educoppi/readme-cards@v1
+        with:
+          card: 'header'
+          theme: 'forest'
+          font: 'rajdhani'
+          name: 'Eduardo Coppi'
+          title: 'Software Developer'
+          subtitle: 'Backend · Java · Spring Boot'
+          scene: 'forest'
+          effects: 'fireflies'
+          pattern: 'none'
